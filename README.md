@@ -4,7 +4,7 @@ CampusDesk is a responsive Student Management Dashboard built using HTML, CSS, a
 
 ## 🚀 Live Demo
 
-Website Live Link: 
+Website Live Link:  https://laxmi-prasanna06.github.io/Student-Management-System/
 
 ## 📸 Project Overview
 
