@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusDesk | Student Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">Campus<span>Desk</span></h2>
+
+        <p class="sidebar-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="#overview" class="nav-link active">▦ Dashboard</a>
+            <a href="#students" class="nav-link">♟ Students</a>
+            <a href="#attendance" class="nav-link">✓ Attendance</a>
+            <a href="#analytics" class="nav-link">▥ Analytics</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Student Management</p>
+            <strong>Made simple.</strong>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header" id="overview">
+
+            <div>
+                <p class="eyebrow">OVERVIEW</p>
+                <h1>Student Dashboard</h1>
+                <p class="subtitle">Welcome to CampusDesk</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button id="themeToggle" class="secondary-btn">
+                    🌙 Dark Mode
+                </button>
+
+                <button id="addStudentBtn" class="primary-btn">
+                    + Add Student
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h2 id="totalStudents">0</h2>
+                <small>Registered students</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Marks</p>
+                <h2 id="averageMarks">0%</h2>
+                <small>Overall performance</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Top Performer</p>
+                <h2 id="topPerformer">-</h2>
+                <small id="topMarks">No records</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Present Today</p>
+                <h2 id="presentCount">0</h2>
+                <small id="attendancePercentage">0% attendance</small>
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT RECORDS -->
+        <section class="content-card" id="students">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Student Records</h2>
+                    <p>Manage your student information.</p>
+                </div>
+
+                <button id="exportBtn" class="secondary-btn">
+                    ↓ Export CSV
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="table-controls">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search students..."
+                >
+
+                <select id="courseFilter">
+                    <option value="all">All Courses</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="DSA">DSA</option>
+                </select>
+
+                <select id="sortStudents">
+                    <option value="default">Sort By</option>
+                    <option value="nameAsc">Name A-Z</option>
+                    <option value="nameDesc">Name Z-A</option>
+                    <option value="marksHigh">Highest Marks</option>
+                    <option value="marksLow">Lowest Marks</option>
+                </select>
+
+                <button id="resetFiltersBtn" class="secondary-btn">
+                    Reset
+                </button>
+
+            </div>
+
+
+            <!-- STUDENT TABLE -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>NAME</th>
+                            <th>EMAIL</th>
+                            <th>COURSE</th>
+                            <th>MARKS</th>
+                            <th>GRADE</th>
+                            <th>ATTENDANCE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTableBody"></tbody>
+
+                </table>
+
+                <p id="emptyMessage" class="empty-message" hidden>
+                    No students found.
+                </p>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            <div class="pagination">
+
+                <p id="pageInfo">Page 1</p>
+
+                <div>
+                    <button id="prevBtn" class="secondary-btn">Previous</button>
+                    <button id="nextBtn" class="secondary-btn">Next</button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ATTENDANCE -->
+        <section class="content-card" id="attendance">
+
+            <div class="section-header">
+                <div>
+                    <h2>Attendance Management</h2>
+                    <p>Track student attendance for today.</p>
+                </div>
+            </div>
+
+            <div class="attendance-summary">
+
+                <div>
+                    <span>Present</span>
+                    <h2 id="attendancePresent">0</h2>
+                </div>
+
+                <div>
+                    <span>Absent</span>
+                    <h2 id="attendanceAbsent">0</h2>
+                </div>
+
+                <div>
+                    <span>Total</span>
+                    <h2 id="attendanceTotal">0</h2>
+                </div>
+
+            </div>
+
+            <p class="helper-text">
+                Change attendance using the Attendance dropdown in Student Records.
+            </p>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="content-card" id="analytics">
+
+            <div class="section-header">
+                <div>
+                    <h2>Student Analytics</h2>
+                    <p>Visual overview of student performance.</p>
+                </div>
+            </div>
+
+            <div class="charts-container">
+
+                <div class="chart-card">
+                    <h3>Students by Course</h3>
+                    <canvas id="courseChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Grade Distribution</h3>
+                    <canvas id="gradeChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            CampusDesk © 2026 | Student Management Dashboard
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT STUDENT MODAL -->
+<dialog id="studentDialog">
+
+    <div class="dialog-header">
+
+        <h2 id="dialogTitle">Add New Student</h2>
+
+        <button type="button" class="close-btn" id="closeDialogBtn">
+            &times;
+        </button>
+
+    </div>
+
+    <form id="studentForm">
+
+        <input type="hidden" id="studentId">
+
+        <label for="studentName">Student Name</label>
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter full name"
+            minlength="2"
+            maxlength="60"
+            pattern="[A-Za-z][A-Za-z .'-]*"
+            title="Use letters, spaces, apostrophes, periods or hyphens."
+            required
+        >
+
+        <label for="studentEmail">Email Address</label>
+        <input
+            type="email"
+            id="studentEmail"
+            placeholder="Enter email"
+            maxlength="100"
+            required
+        >
+
+        <label for="studentCourse">Course</label>
+        <select id="studentCourse" required>
+            <option value="">Select Course</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="DSA">DSA</option>
+        </select>
+
+        <label for="studentMarks">Marks (%)</label>
+        <input
+            type="number"
+            id="studentMarks"
+            placeholder="Enter marks"
+            min="0"
+            max="100"
+            required
+        >
+
+        <div class="form-actions">
+
+            <button type="button" id="cancelBtn" class="secondary-btn">
+                Cancel
+            </button>
+
+            <button type="submit" class="primary-btn">
+                Save Student
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- STUDENT PROFILE MODAL -->
+<dialog id="profileDialog">
+
+    <div class="dialog-header">
+
+        <h2>Student Profile</h2>
+
+        <button type="button" id="closeProfileBtn" class="close-btn">
+            &times;
+        </button>
+
+    </div>
+
+    <div id="profileContent" class="profile-content"></div>
+
+</dialog>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
